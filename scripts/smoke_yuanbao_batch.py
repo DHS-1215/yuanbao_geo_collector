@@ -201,6 +201,15 @@ def main():
 
             raise SystemExit(3)
 
+        # AUTO_GEO_PACKAGE_V1
+        from scripts.auto_package_yuanbao import package_finished_batch
+        package_finished_batch(
+            batch_id=batch_id,
+            product_id=product_id,
+            task_count=len(tasks),
+            source_dir="output/test_batch",
+        )
+
 
 def parse_args():
     parser = argparse.ArgumentParser()

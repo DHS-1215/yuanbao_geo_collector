@@ -420,16 +420,33 @@ if errorlevel 1 (
 
 echo [PASS] Chrome CDP ready
 echo.
-echo Please complete the browser step manually:
+echo ============================================================
+echo YUANBAO LOGIN
+echo ============================================================
 echo.
-echo   1. Sign in to Tencent Yuanbao.
-echo   2. Confirm the chat page works normally.
-echo   3. Return to this terminal.
+echo Please sign in to Tencent Yuanbao in Chrome.
+echo.
+echo You do NOT need to press any key after login.
+echo The script will detect login automatically.
 echo.
 echo No account credentials are entered by this script.
 echo.
 
-pause
+"%YUANBAO_PYTHON%" ^
+    -m scripts.wait_yuanbao_login ^
+    --timeout 1800
+
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Yuanbao login was not confirmed.
+    echo [INFO] Collection has NOT started.
+    echo.
+    exit /b 1
+)
+
+echo.
+echo [PASS] Yuanbao login confirmed
+echo.
 
 exit /b 0
 
