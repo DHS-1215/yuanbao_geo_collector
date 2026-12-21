@@ -12,6 +12,7 @@ class YuanbaoModel(StrEnum):
     HY3 = "Hy3"
     DEEPSEEK = "DeepSeek"
     HY4_PREVIEW = "Hy4 preview"
+    HY4 = "Hy4"
 
 
 MODEL_MODE_COMPATIBILITY = {
@@ -25,6 +26,10 @@ MODEL_MODE_COMPATIBILITY = {
         YuanbaoMode.THINKING,
     },
     YuanbaoModel.HY4_PREVIEW: {
+        YuanbaoMode.EXPERT,
+    },
+    YuanbaoModel.HY4: {
+        YuanbaoMode.QUICK,
         YuanbaoMode.EXPERT,
     },
 }

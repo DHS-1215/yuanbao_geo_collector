@@ -45,7 +45,7 @@ class YuanbaoTask:
 
 def build_geo_tasks(
         questions: list[YuanbaoQuestion],
-        model: YuanbaoModel = YuanbaoModel.HY3,
+        model: YuanbaoModel = YuanbaoModel.HY4,
         modes: tuple[YuanbaoMode, ...] = (
                 YuanbaoMode.QUICK,
                 YuanbaoMode.EXPERT,
