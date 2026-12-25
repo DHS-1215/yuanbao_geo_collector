@@ -426,12 +426,18 @@ echo ============================================================
 echo.
 echo Please sign in to Tencent Yuanbao in Chrome.
 echo.
-echo You do NOT need to press any key after login.
-echo The script will detect login automatically.
+echo Complete login before confirming in the console.
+echo Promo popup will be handled automatically.
 echo.
 echo No account credentials are entered by this script.
 echo.
 
+echo.
+echo [LOGIN] Manual confirmation before readiness check
+echo Complete login, then press any key.
+echo Promo popup will be closed automatically.
+pause >nul
+echo.
 "%YUANBAO_PYTHON%" ^
     -m scripts.wait_yuanbao_login ^
     --timeout 1800
